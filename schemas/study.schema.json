@@ -53,6 +53,31 @@
           ],
           "title": "Type",
           "type": "string"
+        },
+        "objective": {
+          "default": "",
+          "description": "Short objective this endpoint serves, e.g. 'Itch'",
+          "title": "Objective",
+          "type": "string"
+        },
+        "intercurrent_events": {
+          "default": "",
+          "description": "How events such as rescue therapy or stopping drug are handled (ICH E9(R1))",
+          "title": "Intercurrent Events",
+          "type": "string"
+        },
+        "alpha_controlled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Is type I error controlled for this endpoint? Default: yes for primary and key secondary",
+          "title": "Alpha Controlled"
         }
       },
       "required": [
@@ -62,6 +87,112 @@
         "type"
       ],
       "title": "Endpoint",
+      "type": "object"
+    },
+    "PowerCalc": {
+      "description": "One sample-size assumption in a form the kit can recompute. Arithmetic is done by code, never by a model.",
+      "properties": {
+        "endpoint": {
+          "description": "Endpoint ID this assumption is for, e.g. P1",
+          "title": "Endpoint",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "proportion",
+            "mean"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "treatment": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "proportion: assumed response rate on treatment (0-1)",
+          "title": "Treatment"
+        },
+        "control": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "proportion: assumed response rate on control (0-1)",
+          "title": "Control"
+        },
+        "difference": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "mean: assumed difference versus control",
+          "title": "Difference"
+        },
+        "sd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "mean: assumed standard deviation",
+          "title": "Sd"
+        },
+        "unit": {
+          "default": "",
+          "title": "Unit",
+          "type": "string"
+        },
+        "alpha": {
+          "default": 0.05,
+          "description": "Two-sided alpha",
+          "title": "Alpha",
+          "type": "number"
+        },
+        "stated_power": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Power the sponsor states (0-1)",
+          "title": "Stated Power"
+        },
+        "source": {
+          "default": "",
+          "description": "Where the assumed effect comes from",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "endpoint",
+        "kind"
+      ],
+      "title": "PowerCalc",
       "type": "object"
     },
     "Visit": {
@@ -252,6 +383,143 @@
       "default": "",
       "description": "Committees (e.g. DMC, steering), monitoring approach, data handling (M11 Section 11)",
       "title": "Trial Oversight",
+      "type": "string"
+    },
+    "protocol_version": {
+      "default": "",
+      "title": "Protocol Version",
+      "type": "string"
+    },
+    "protocol_date": {
+      "default": "",
+      "title": "Protocol Date",
+      "type": "string"
+    },
+    "hypothesis": {
+      "default": "",
+      "description": "What the trial must show, in one sentence",
+      "title": "Hypothesis",
+      "type": "string"
+    },
+    "success_rule": {
+      "default": "",
+      "description": "What counts as a win: which endpoints and which doses must succeed",
+      "title": "Success Rule",
+      "type": "string"
+    },
+    "decision_rule": {
+      "default": "",
+      "description": "Phase 2: numeric go / consider / no-go rule",
+      "title": "Decision Rule",
+      "type": "string"
+    },
+    "go_threshold": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Phase 2: the Go threshold as a number, in the primary endpoint's units",
+      "title": "Go Threshold"
+    },
+    "decision_supported": {
+      "default": "",
+      "description": "The decision this trial supports, and its place in the program",
+      "title": "Decision Supported",
+      "type": "string"
+    },
+    "summary_measure": {
+      "default": "",
+      "description": "Primary estimand summary measure, e.g. difference in response proportions",
+      "title": "Summary Measure",
+      "type": "string"
+    },
+    "power_calcs": {
+      "items": {
+        "$ref": "#/$defs/PowerCalc"
+      },
+      "title": "Power Calcs",
+      "type": "array"
+    },
+    "sample_size_driver": {
+      "default": "",
+      "description": "What drives the sample size if it exceeds what the primary endpoint needs (e.g. safety database)",
+      "title": "Sample Size Driver",
+      "type": "string"
+    },
+    "dropout_rate": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Expected dropout (0-1)",
+      "title": "Dropout Rate"
+    },
+    "number_screened": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Number Screened"
+    },
+    "background_therapy": {
+      "default": "",
+      "title": "Background Therapy",
+      "type": "string"
+    },
+    "dose_rationale": {
+      "default": "",
+      "title": "Dose Rationale",
+      "type": "string"
+    },
+    "who_is_blinded": {
+      "default": "",
+      "title": "Who Is Blinded",
+      "type": "string"
+    },
+    "sites": {
+      "default": "",
+      "description": "Sites and countries",
+      "title": "Sites",
+      "type": "string"
+    },
+    "interim_analysis": {
+      "default": "",
+      "title": "Interim Analysis",
+      "type": "string"
+    },
+    "trial_stopping_rule": {
+      "default": "",
+      "title": "Trial Stopping Rule",
+      "type": "string"
+    },
+    "main_risks": {
+      "default": "",
+      "title": "Main Risks",
+      "type": "string"
+    },
+    "placebo_justification": {
+      "default": "",
+      "title": "Placebo Justification",
+      "type": "string"
+    },
+    "burden": {
+      "default": "",
+      "title": "Burden",
       "type": "string"
     }
   },

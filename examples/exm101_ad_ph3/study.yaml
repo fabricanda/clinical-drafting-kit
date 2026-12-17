@@ -35,13 +35,13 @@ power_assumptions: "200 per arm gives over 95% power for EASI-75 (assumed 45% vs
 treatment_duration_weeks: 16
 follow_up_weeks: 4
 endpoints:
-  - {id: P1, name: "Proportion achieving EASI-75", timepoint: "Week 16", type: primary}
-  - {id: P2, name: "Proportion achieving vIGA-AD 0 or 1 with at least a 2-point reduction", timepoint: "Week 16", type: primary}
-  - {id: S1, name: "Proportion with at least a 4-point improvement in weekly average Peak Pruritus NRS", timepoint: "Week 16", type: key_secondary}
-  - {id: S2, name: "Proportion achieving EASI-90", timepoint: "Week 16", type: key_secondary}
-  - {id: S3, name: "Percent change from baseline in EASI", timepoint: "Week 2, Week 4, Week 8, Week 16", type: secondary}
-  - {id: X1, name: "Change from baseline in serum TARC and total IgE", timepoint: "Week 16", type: exploratory}
-  - {id: SF1, name: "Incidence of treatment-emergent adverse events", timepoint: "Through Week 20", type: safety}
+  - {id: P1, name: "Proportion achieving EASI-75", timepoint: "Week 16", type: primary, objective: "Skin clearance", intercurrent_events: "Rescue therapy counted as non-response; stopping drug without rescue [TBD]"}
+  - {id: P2, name: "Proportion achieving vIGA-AD 0 or 1 with at least a 2-point reduction", timepoint: "Week 16", type: primary, objective: "Global severity", intercurrent_events: "Rescue therapy counted as non-response; stopping drug without rescue [TBD]"}
+  - {id: S1, name: "Proportion with at least a 4-point improvement in weekly average Peak Pruritus NRS", timepoint: "Week 16", type: key_secondary, objective: "Itch"}
+  - {id: S2, name: "Proportion achieving EASI-90", timepoint: "Week 16", type: key_secondary, objective: "Deeper skin response", intercurrent_events: "As primary"}
+  - {id: S3, name: "Percent change from baseline in EASI", timepoint: "Week 2, Week 4, Week 8, Week 16", type: secondary, objective: "Time course"}
+  - {id: X1, name: "Change from baseline in serum TARC and total IgE", timepoint: "Week 16", type: exploratory, objective: "Biomarkers"}
+  - {id: SF1, name: "Incidence of treatment-emergent adverse events", timepoint: "Through Week 20", type: safety, objective: "Safety"}
 visits:
   - {name: Screening, week: -4, window_days: 0, procedures: [Informed consent, Eligibility, Medical history, EASI, vIGA-AD, Peak Pruritus NRS, Safety labs, Pregnancy test]}
   - {name: Baseline, week: 0, window_days: 0, procedures: [Randomization, EASI, vIGA-AD, Peak Pruritus NRS, Safety labs, 'Biomarkers (TARC and IgE)', Dispense study drug]}
@@ -67,3 +67,8 @@ references:
   - "ICH M11 Clinical electronic Structured Harmonised Protocol (CeSHarP)"
   - "ICH E9(R1) Addendum on estimands"
   - "Simpson EL et al. Two Phase 3 trials of dupilumab versus placebo in atopic dermatitis. N Engl J Med 2016;375:2335-48"
+# ---- Used by `fcd synopsis`. Fields left out print as [TBD] and are listed under Open items. ----
+hypothesis: "EXM-101 200 mg and 100 mg once daily are each superior to placebo at Week 16 on EASI-75 and on vIGA-AD 0 or 1"
+power_calcs:
+  - {endpoint: P1, kind: proportion, treatment: 0.45, control: 0.15, alpha: 0.05, stated_power: 0.95}
+  - {endpoint: P2, kind: proportion, treatment: 0.35, control: 0.10, alpha: 0.05, stated_power: 0.90}
