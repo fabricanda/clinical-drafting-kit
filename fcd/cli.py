@@ -6,6 +6,7 @@
   fcd approve 5 --by "Jane Reviewer" --out out/
   fcd export --out out/
   fcd validate examples/exm101_ad_ph3/study.yaml
+  fcd synopsis examples/exm101_ad_ph3/study.yaml --out out/  # tabular synopsis, no model, no API key
   fcd schema > schemas/study.schema.json
 """
 from __future__ import annotations
@@ -159,6 +160,24 @@ def cmd_validate(a):
         sys.exit(1)
 
 
+def cmd_synopsis(a):
+    """One-to-two page tabular synopsis with design findings. Built by code alone; no model, no API key."""
+    from . import synopsis
+
+    out = pathlib.Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    doc = synopsis.build(_load_syn(a.study))
+    (out / "synopsis.md").write_text(synopsis.to_markdown(doc))
+    (out / "synopsis.html").write_text(synopsis.to_html(doc))
+    print(f"Design findings ({len(doc.findings)}):")
+    for t, x in doc.findings:
+        print(f"  - {t} {synopsis._marks(x)}")
+    print(f"Open items: {len(doc.open_items)}. Words: {doc.words} (cap {synopsis.WORD_CAP}).")
+    for p in doc.problems:
+        print(f"  ! {p}")
+    print(f"Wrote {out/'synopsis.md'} and {out/'synopsis.html'} (open the HTML in a browser and print to PDF)")
+
+
 def cmd_schema(a):
     print(json.dumps(Synopsis.model_json_schema(), indent=2))
 
@@ -185,6 +204,8 @@ def main(argv=None):
     ap.add_argument("--override", help="reason for approving despite critical findings"); ap.add_argument("--out", default="out")
     ap.set_defaults(fn=cmd_approve)
     v = sp.add_parser("validate", help="check a study file before drafting"); v.add_argument("study"); v.set_defaults(fn=cmd_validate)
+    sy = sp.add_parser("synopsis", help="tabular synopsis with design findings (no model)"); sy.add_argument("study")
+    sy.add_argument("--out", default="out"); sy.set_defaults(fn=cmd_synopsis)
     sc = sp.add_parser("schema", help="print the study JSON Schema"); sc.set_defaults(fn=cmd_schema)
     e = sp.add_parser("export"); e.add_argument("--out", default="out"); e.set_defaults(fn=cmd_export)
     a = p.parse_args(argv)

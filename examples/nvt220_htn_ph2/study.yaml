@@ -1,0 +1,70 @@
+# FICTIONAL example of a Phase 2 dose-ranging proof-of-concept trial. "NVT-220" is a made-up compound.
+protocol_id: NVT-220-201
+title: "A Phase 2, Randomized, Double-Blind, Placebo-Controlled, Dose-Ranging Proof-of-Concept Study of Oral NVT-220 in Adults with Uncontrolled Hypertension"
+sponsor: "Example Therapeutics, Inc. (fictional)"
+phase: "Phase 2"
+indication: "Hypertension uncontrolled on a stable regimen of 2 or more antihypertensive medicines"
+investigational_product: "NVT-220 tablets, oral"
+mechanism: "an oral agent that lowers aldosterone (hypothetical mechanism for illustration)"
+rationale: "Lowering aldosterone is an established route to blood-pressure control"
+population: "Adults with uncontrolled hypertension"
+age_min: 18
+age_max: 75
+key_inclusion:
+  - "Seated office systolic blood pressure of 140 mmHg or higher and below 180 mmHg at screening"
+  - "24-hour mean ambulatory systolic blood pressure of 130 mmHg or higher at baseline"
+  - "Stable doses of 2 or more antihypertensive medicines for at least 4 weeks before screening"
+key_exclusion:
+  - "eGFR below 45 mL/min/1.73 m2 at screening"
+  - "Serum potassium above 5.0 mmol/L at screening"
+  - "Use of a mineralocorticoid receptor antagonist or potassium-sparing diuretic within 4 weeks"
+  - "Myocardial infarction, stroke or hospitalization for heart failure within 6 months"
+design: "Multicenter, randomized, double-blind, placebo-controlled, parallel-group, dose-ranging study"
+arms:
+  - {id: A, name: "NVT-220 low dose", dose: "10 mg", regimen: "orally once daily"}
+  - {id: B, name: "NVT-220 mid dose", dose: "25 mg", regimen: "orally once daily"}
+  - {id: C, name: "NVT-220 high dose", dose: "50 mg", regimen: "orally once daily"}
+  - {id: D, name: "Placebo", dose: "matching placebo", regimen: "orally once daily"}
+randomization_ratio: "1:1:1:1, stratified by number of background medicines (2 vs 3 or more)"
+blinding: "Double-blind; tablets identical in appearance"
+sample_size: 200
+power_assumptions: "50 per arm gives 90% power to detect a difference of 8 mmHg versus placebo at 50 mg, assuming SD 12 mmHg, two-sided alpha 0.05"
+treatment_duration_weeks: 8
+follow_up_weeks: 2
+endpoints:
+  - {id: P1, name: "Change from baseline in 24-hour mean ambulatory systolic blood pressure", timepoint: "Week 8", type: primary, objective: "Blood-pressure lowering", intercurrent_events: "Stopping drug: value used regardless; change in background medicines [TBD]"}
+  - {id: S1, name: "Dose-response in the primary endpoint across placebo, 10, 25 and 50 mg (MCP-Mod)", timepoint: "Week 8", type: key_secondary, objective: "Dose-response", intercurrent_events: "As primary"}
+  - {id: S2, name: "Change from baseline in seated office systolic blood pressure", timepoint: "Week 2, Week 4, Week 8", type: secondary, objective: "Office blood pressure"}
+  - {id: X1, name: "Change from baseline in serum aldosterone", timepoint: "Week 8", type: exploratory, objective: "Target engagement"}
+  - {id: SF1, name: "Incidence of treatment-emergent adverse events and of serum potassium above 5.5 mmol/L", timepoint: "Through Week 10", type: safety, objective: "Safety"}
+visits:
+  - {name: Screening, week: -3, window_days: 0, procedures: [Informed consent, Eligibility, Office blood pressure, Safety labs]}
+  - {name: Baseline, week: 0, window_days: 0, procedures: [Randomization, 24-hour ambulatory blood pressure, Office blood pressure, Safety labs, Serum aldosterone, Dispense study drug]}
+  - {name: Week 1, week: 1, window_days: 2, procedures: [Safety labs, AE review]}
+  - {name: Week 2, week: 2, window_days: 3, procedures: [Office blood pressure, Safety labs, AE review]}
+  - {name: Week 4, week: 4, window_days: 3, procedures: [Office blood pressure, AE review, Dispense study drug]}
+  - {name: Week 8 (End of Treatment), week: 8, window_days: 3, procedures: [24-hour ambulatory blood pressure, Office blood pressure, Safety labs, Serum aldosterone, AE review]}
+  - {name: Week 10 (Follow-up), week: 10, window_days: 5, procedures: [Safety labs, AE review]}
+rescue_therapy: "Added antihypertensive permitted if office systolic blood pressure is 180 mmHg or higher at two consecutive visits"
+safety_monitoring: "Serum potassium, creatinine and eGFR at each lab visit; adverse event review at each visit"
+analysis_population: "Full analysis set: all randomized participants, analyzed by randomized arm"
+primary_analysis: "Analysis of covariance with baseline value and stratification factor"
+multiplicity: "Dose-response by MCP-Mod at one-sided alpha 0.05; candidate models [TBD]"
+discontinuation_criteria:
+  - "Serum potassium of 6.0 mmol/L or higher, confirmed"
+  - "eGFR decline of more than 30% from baseline, confirmed"
+  - "Symptomatic hypotension"
+trial_oversight: "Safety review committee"
+hypothesis: "NVT-220 lowers 24-hour mean ambulatory systolic blood pressure more than placebo at Week 8, with a dose-response across 10, 25 and 50 mg"
+decision_rule: "Placebo-adjusted change in 24-hour mean systolic blood pressure at the highest tolerated dose: Go at 5 mmHg or more with a significant dose-response test; Consider at 3 to below 5 mmHg; No-go below 3 mmHg"
+go_threshold: 5
+decision_supported: "Whether to start Phase 3, and at which dose"
+summary_measure: "difference in mean change"
+power_calcs:
+  - {endpoint: P1, kind: mean, difference: 8, sd: 12, unit: mmHg, alpha: 0.05, stated_power: 0.90}
+dropout_rate: 0.10
+background_therapy: "Stable antihypertensive regimen continued unchanged."
+interim_analysis: "none"
+main_risks: "hyperkalemia, decline in kidney function, hypotension"
+placebo_justification: "placebo is added to continued background therapy"
+burden: "two 24-hour ambulatory recordings"

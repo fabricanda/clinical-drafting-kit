@@ -24,12 +24,19 @@ fcd draft examples/exm101_ad_ph3/study.yaml --out out/ --offline   # no model, t
 export ANTHROPIC_API_KEY=...             # or OPENAI_API_KEY / XAI_API_KEY
 fcd draft examples/exm101_ad_ph3/study.yaml --out out/ --provider anthropic   # or openai, xai
 fcd validate examples/exm101_ad_ph3/study.yaml   # check a study file before drafting
+fcd synopsis examples/exm101_ad_ph3/study.yaml --out out/   # 2-page tabular synopsis + design findings (no model, no API key)
 fcd check --out out/                     # rerun deterministic checks after editing
 fcd check --out out/ --inject-error      # demo: a dose edit gets caught
 fcd approve 5 --by "Your Name" --out out/
 fcd export --out out/                    # out/protocol_draft.md and .docx
 ```
 Set model ids with `FCD_ANTHROPIC_MODEL`, `FCD_OPENAI_MODEL` or `FCD_XAI_MODEL`. Your data goes only to the provider you choose; nothing is sent to Fabricanda.
+
+## The tabular synopsis
+
+`fcd synopsis` builds a two-page synopsis from the study file by code alone: a design-findings box (what a reviewer would raise first), 12 rows, and a numbered list of open items. Gaps print as `[TBD]`; numbers the kit computed are labelled `derived`. Sample-size figures are recomputed from `power_calcs` in the study file, never by a model. Eligibility criteria, doses and endpoint names are copied verbatim. The cap is 1,000 words; the command says when a study file runs over. Open `synopsis.html` in a browser and print to PDF. Two examples: `examples/exm101_ad_ph3` (Phase 3) and `examples/nvt220_htn_ph2` (Phase 2 proof of concept with a go/no-go rule).
+
+Not built yet: comparison of the design against trials of approved products.
 
 ## Layout
 ```
